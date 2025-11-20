@@ -1,0 +1,48 @@
+# ===== ESP32 / Arduino / PlatformIO =====
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+.platformio/
+
+# Arduino IDE build folders
+build/
+bin/
+out/
+*.elf
+*.hex
+*.bin
+
+# Arduino temporary files
+*.tmp
+*.bak
+*.swp
+
+# Libraries downloaded locally
+lib_deps/
+.pio/libdeps/
+
+# ===== Secrets / local configs =====
+secrets.h
+config.yaml
+config.yml
+*.env
+.env.*
+
+# ===== Logs =====
+*.log
+
+# ===== Node-RED =====
+# (the flow .json should be committed)
+node_modules/
+.npmrc
+package-lock.json
+
+# ===== IDEs =====
+.vscode/
+.idea/
+
+# ===== OS / Python cache =====
+.DS_Store
+Thumbs.db
+__pycache__/
