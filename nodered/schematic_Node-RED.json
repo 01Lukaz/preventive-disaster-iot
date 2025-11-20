@@ -1,0 +1,271 @@
+[
+    {
+        "id": "bb94fb2ded57b5e5",
+        "type": "tab",
+        "label": "Projeto_IoT",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "0faf240681710cdb",
+        "type": "mqtt in",
+        "z": "bb94fb2ded57b5e5",
+        "name": "",
+        "topic": "station/water_level",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "f9641f2a519c99a9",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 80,
+        "wires": [
+            [
+                "5bd3352b5ba25e52"
+            ]
+        ]
+    },
+    {
+        "id": "0b756ff51fb03a1a",
+        "type": "mqtt in",
+        "z": "bb94fb2ded57b5e5",
+        "name": "",
+        "topic": "station/temperature_humidity",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "f9641f2a519c99a9",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 160,
+        "wires": [
+            [
+                "b948039b38556d5d"
+            ]
+        ]
+    },
+    {
+        "id": "d0ed79697b7a33da",
+        "type": "mqtt in",
+        "z": "bb94fb2ded57b5e5",
+        "name": "",
+        "topic": "station/shake",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "f9641f2a519c99a9",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 240,
+        "wires": [
+            [
+                "9f2b8f5ca769924a"
+            ]
+        ]
+    },
+    {
+        "id": "f712a8db3598755b",
+        "type": "mqtt in",
+        "z": "bb94fb2ded57b5e5",
+        "name": "",
+        "topic": "station/notification",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "f9641f2a519c99a9",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 400,
+        "wires": [
+            [
+                "e1153ef0e0428824"
+            ]
+        ]
+    },
+    {
+        "id": "b948039b38556d5d",
+        "type": "function",
+        "z": "bb94fb2ded57b5e5",
+        "name": "function 5",
+        "func": "\nvar payload = [\n    \n       {\n            \"temperature\": msg.payload.temperature_c,  \n            \"humidity\": msg.payload.humidity      \n        },\n    \n]\n\nmsg.payload = payload;\n\nmsg.measurement = \"temperature_humidity\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 160,
+        "wires": [
+            [
+                "d3c7cbda0d8d4b18",
+                "a96ab5af5eb464cb",
+                "776cb26edc70df2e"
+            ]
+        ]
+    },
+    {
+        "id": "9f2b8f5ca769924a",
+        "type": "function",
+        "z": "bb94fb2ded57b5e5",
+        "name": "function 7",
+        "func": "\nvar payload = [\n    \n       {\n        \"shake\": msg.payload.acceleration_magnitude,\n        },\n]\n\nmsg.payload = payload;\n\nmsg.measurement = \"sism\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 240,
+        "wires": [
+            [
+                "d3c7cbda0d8d4b18",
+                "a96ab5af5eb464cb"
+            ]
+        ]
+    },
+    {
+        "id": "5bd3352b5ba25e52",
+        "type": "function",
+        "z": "bb94fb2ded57b5e5",
+        "name": "function 8",
+        "func": "var payload = [\n    \n       {\n        \"level\": msg.payload.distance_reservatory_cm,\n        },\n]\n\nmsg.payload = payload;\n\nmsg.measurement = \"water_level\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 80,
+        "wires": [
+            [
+                "d3c7cbda0d8d4b18",
+                "a96ab5af5eb464cb"
+            ]
+        ]
+    },
+    {
+        "id": "d3c7cbda0d8d4b18",
+        "type": "influxdb out",
+        "z": "bb94fb2ded57b5e5",
+        "influxdb": "66af9d9442e2d3ea",
+        "name": "",
+        "measurement": "",
+        "precision": "",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "IPB",
+        "bucket": "project_IoT",
+        "x": 740,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "e1153ef0e0428824",
+        "type": "e-mail",
+        "z": "bb94fb2ded57b5e5",
+        "server": "smtp.gmail.com",
+        "port": "465",
+        "authtype": "BASIC",
+        "saslformat": true,
+        "token": "oauth2Response.access_token",
+        "secure": true,
+        "tls": true,
+        "name": "01lukaz01@gmail.com",
+        "dname": "",
+        "x": 520,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "a96ab5af5eb464cb",
+        "type": "debug",
+        "z": "bb94fb2ded57b5e5",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 720,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "776cb26edc70df2e",
+        "type": "debug",
+        "z": "bb94fb2ded57b5e5",
+        "name": "debug 19",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 720,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "f9641f2a519c99a9",
+        "type": "mqtt-broker",
+        "name": "mqtt.eclipseprojects.io",
+        "broker": "mqtt.eclipseprojects.io",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "66af9d9442e2d3ea",
+        "type": "influxdb",
+        "hostname": "http://localhost",
+        "port": 8086,
+        "protocol": "http",
+        "database": "ficha3_bucket_node_red",
+        "name": "influxDB",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "2.0",
+        "url": "http://localhost:8086",
+        "timeout": 10,
+        "rejectUnauthorized": true
+    }
+]
