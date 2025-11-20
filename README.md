@@ -124,13 +124,11 @@ The device will start publishing sensor data periodically and sending alerts whe
 ```
 preventive-disaster-monitoring-iot/
 ├── esp32/
-│   ├── Sys_monitoration.cpp
-│   ├── pitches.h
-│   └── secrets.example.h
+│   └── Sys_monitoration.cpp
 ├── nodered/
-│   └── esquematico_Node-RED.json
+│   └── schematic_Node-RED.json
 ├── docs/
-│   └── Sistema-de-Monitoramento-Preventivo.pdf
+│   └── final_report_iot.pdf
 ├── README.md
 ├── LICENSE
 └── .gitignore
@@ -142,10 +140,6 @@ secrets.h
 *.log
 ```
 
-## 🔐 Security Notes
-
-- Never commit real Wi-Fi credentials or tokens. Use `secrets.h` locally and keep only `secrets.example.h` in the repo.
-- Public MQTT brokers are fine for demos, but for real deployments use authentication and TLS.
 
 ## 📌 Results
 
